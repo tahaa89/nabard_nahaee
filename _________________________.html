@@ -1,0 +1,831 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نبرد نهایی | پایگاه خبری و تحلیل وضعیت منطقه‌ای</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f0516b6b56025e9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DC2626',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#991B1B',
+        'on-primary-container': '#FEE2E2',
+        'secondary': '#E4E4E7',
+        'on-secondary': '#18181B',
+        'background': '#0F0F12',
+        'on-background': '#FAFAFA',
+        'surface': '#141417',
+        'surface-dim': '#09090B',
+        'surface-bright': '#27272C',
+        'surface-container-lowest': '#09090B',
+        'surface-container-low': '#18181B',
+        'surface-container': '#1E1E22',
+        'surface-container-high': '#27272C',
+        'surface-container-highest': '#323238',
+        'on-surface': '#FAFAFA',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#52525B',
+        'outline-variant': '#2E2E34',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#FACC15',
+        'on-warning': '#18181B',
+        'map-safe': '#FFFFFF',
+        'map-low': '#FACC15',
+        'map-high': '#F97316',
+        'map-active': '#EF4444',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '900' }],
+        'display-lg-mobile': ['26px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '900' }],
+        'headline-lg': ['28px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 32s linear infinite;
+    }
+    .ticker-wrapper:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    .iran-province {
+      cursor: pointer;
+      transition: opacity 150ms ease-out, stroke-width 150ms ease-out;
+    }
+    .iran-province:hover {
+      opacity: 0.85;
+      stroke-width: 2.5;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Top Masthead & Navigation -->
+  <header class="sticky top-0 z-40 bg-surface-dim border-b border-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <!-- Brand Logo Area -->
+      <a href="#top" class="flex items-center gap-gutter-md shrink-0">
+        <div class="w-11 h-11 rounded bg-primary flex items-center justify-center border border-primary-container shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 36 36" class="w-7 h-7 fill-none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#FFFFFF" stroke-width="2.2"></path>
+            <path d="M18 8L25 18L18 28L11 18L18 8Z" fill="#FFFFFF"></path>
+            <circle cx="18" cy="18" r="3" fill="#DC2626"></circle>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-none">نبرد نهایی</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">پایگاه خبری و رصد وضعیت منطقه‌ای</span>
+        </div>
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav aria-label="منوی اصلی" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="#news-section" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">اخبار</a>
+        <a href="#map-section" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">نقشه وضعیت ایران</a>
+        <a href="#telegram-section" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">کانال تلگرام</a>
+        <button type="button" id="open-admin-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">پنل مدیریت</span>
+        </button>
+      </nav>
+
+      <!-- Search & Live Indicator -->
+      <div class="flex items-center gap-gutter-sm">
+        <div class="relative hidden sm:flex items-center">
+          <span class="material-symbols-outlined absolute right-gutter-sm text-on-surface-variant text-title-md" aria-hidden="true">search</span>
+          <input id="search-input" type="search" placeholder="جستجو در اخبار..." class="w-48 lg:w-64 rounded-sm bg-surface-container border border-outline-variant text-on-surface placeholder-on-surface-variant pr-gutter-xl pl-gutter-sm py-gutter-xs text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <button type="button" id="mobile-menu-toggle" aria-label="باز کردن منو" class="md:hidden p-gutter-xs rounded bg-surface-container text-on-surface border border-outline-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Breaking News Ticker -->
+    <div class="bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg flex items-center gap-gutter-md h-10 overflow-hidden">
+        <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary shrink-0">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">خبر فوری</span>
+        </div>
+        <div class="ticker-wrapper flex-1 overflow-hidden relative">
+          <div id="breaking-ticker-track" class="ticker-track items-center gap-gutter-xl">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav-drawer" hidden class="md:hidden bg-surface-container border-b border-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+    <a href="#news-section" class="font-label text-label-lg text-on-surface py-gutter-xs">اخبار</a>
+    <a href="#map-section" class="font-label text-label-lg text-on-surface-variant py-gutter-xs">نقشه وضعیت ایران</a>
+    <a href="#telegram-section" class="font-label text-label-lg text-on-surface-variant py-gutter-xs">کانال تلگرام</a>
+    <button type="button" id="mobile-admin-btn" class="text-right font-label text-label-lg text-primary py-gutter-xs">ورود به پنل مدیریت</button>
+  </div>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-section">
+
+    <!-- Main News Section ("اخبار") -->
+    <section id="news-section" class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-1.5 h-7 rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">اخبار</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" data-filter="all" class="filter-btn px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-md">همه اخبار</button>
+          <button type="button" data-filter="breaking" class="filter-btn px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-md">فقط فوری</button>
+        </div>
+      </div>
+
+      <!-- Lead Story + Latest News Grid -->
+      <div id="lead-article-slot"></div>
+      <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Populated by JS newest first -->
+      </div>
+    </section>
+
+    <!-- Regional Status Map Section -->
+    <section id="map-section" class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-1.5 h-7 rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">نقشه وضعیت منطقه‌ای ایران</h2>
+        </div>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">روی هر استان کلیک کنید تا جزئیات وضعیت نمایش داده شود</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Interactive Iran SVG Map -->
+        <div class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">رصد زنده استان‌های کشور</span>
+            <!-- 4-Color Legend -->
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+                <span class="w-3 h-3 rounded-sm bg-map-safe border border-outline inline-block"></span> امن
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+                <span class="w-3 h-3 rounded-sm bg-map-low inline-block"></span> احتمال کم درگیری
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+                <span class="w-3 h-3 rounded-sm bg-map-high inline-block"></span> احتمال بالای درگیری
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+                <span class="w-3 h-3 rounded-sm bg-map-active inline-block"></span> درگیری فعال
+              </span>
+            </div>
+          </div>
+
+          <div class="relative w-full flex justify-center bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant overflow-hidden">
+            <div id="map-tooltip" hidden class="pointer-events-none fixed z-50 bg-surface-dim text-on-surface border border-primary px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm shadow-lg"></div>
+            <svg id="iran-svg-map" viewBox="0 0 640 560" class="w-full max-w-[580px] h-auto" role="img" aria-label="نقشه تعاملی وضعیت استان‌ها و جزایر ایران">
+              <defs>
+                <pattern id="carto-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E1E24" stroke-width="0.75"></path>
+                </pattern>
+              </defs>
+              <!-- Tactical Cartographic Background -->
+              <rect width="640" height="560" fill="#09090B"></rect>
+              <rect width="640" height="560" fill="url(#carto-grid)"></rect>
+
+              <!-- Caspian Sea (دریای خزر) -->
+              <path d="M210,18 Q285,35 355,22 Q395,55 375,118 Q330,132 275,134 Q225,132 204,102 Q196,60 210,18 Z" fill="#111822" stroke="#1E293B" stroke-width="1"></path>
+              <text x="292" y="82" fill="#71717A" font-family="Vazirmatn, sans-serif" font-size="13" font-weight="600" text-anchor="middle">دریای خزر</text>
+
+              <!-- Persian Gulf & Sea of Oman (خلیج فارس و دریای عمان) -->
+              <path d="M92,388 Q145,425 225,465 Q305,498 378,492 Q435,482 485,505 Q545,512 585,508 L585,552 L92,552 Z" fill="#111822" stroke="#1E293B" stroke-width="1"></path>
+              <text x="242" y="528" fill="#71717A" font-family="Vazirmatn, sans-serif" font-size="13" font-weight="600" text-anchor="middle">خلیج فارس</text>
+              <text x="488" y="534" fill="#71717A" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="600" text-anchor="middle">دریای عمان</text>
+
+              <!-- Iran Provinces (Organic Geographic Silhouette) -->
+              <!-- آذربایجان غربی -->
+              <path id="prov-west-az" data-province="آذربایجان غربی" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M58,34 Q82,22 104,34 Q112,58 106,82 Q122,102 124,132 Q105,148 76,154 Q62,126 52,96 Q42,64 58,34 Z"></path>
+              <!-- آذربایجان شرقی -->
+              <path id="prov-east-az" data-province="آذربایجان شرقی" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M104,34 Q138,24 168,38 Q174,68 172,96 Q148,116 124,114 Q114,96 106,82 Q112,58 104,34 Z"></path>
+              <!-- اردبیل -->
+              <path id="prov-ardabil" data-province="اردبیل" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M168,38 Q194,34 206,52 Q204,78 206,102 Q186,108 172,96 Q174,68 168,38 Z"></path>
+              <!-- گیلان -->
+              <path id="prov-gilan" data-province="گیلان" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M172,96 Q186,108 206,102 Q222,122 238,132 Q212,144 188,142 Q174,126 172,96 Z"></path>
+              <!-- زنجان -->
+              <path id="prov-zanjan" data-province="زنجان" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M124,114 Q148,116 172,96 Q174,126 188,142 Q162,158 134,154 Q120,138 124,114 Z"></path>
+              <!-- کردستان -->
+              <path id="prov-kurdistan" data-province="کردستان" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M76,154 Q105,148 134,154 Q146,174 140,198 Q106,204 78,196 Q68,176 76,154 Z"></path>
+              <!-- کرمانشاه -->
+              <path id="prov-kermanshah" data-province="کرمانشاه" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M78,196 Q106,204 140,198 Q148,220 144,240 Q108,248 74,238 Q56,218 78,196 Z"></path>
+              <!-- ایلام -->
+              <path id="prov-ilam" data-province="ایلام" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M74,238 Q108,248 144,240 Q152,268 146,292 Q112,298 92,282 Q76,262 74,238 Z"></path>
+              <!-- همدان -->
+              <path id="prov-hamedan" data-province="همدان" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M140,198 Q168,186 188,192 Q194,218 184,238 Q158,244 144,240 Q148,220 140,198 Z"></path>
+              <!-- قزوین -->
+              <path id="prov-qazvin" data-province="قزوین" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M188,142 Q212,144 226,140 Q230,162 218,174 Q192,178 178,168 Q174,154 188,142 Z"></path>
+              <!-- البرز -->
+              <path id="prov-alborz" data-province="البرز" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M226,140 Q246,138 256,144 Q256,164 242,168 Q224,168 218,160 Z"></path>
+              <!-- تهران -->
+              <path id="prov-tehran" data-province="تهران" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M256,144 Q286,144 298,154 Q294,182 276,188 Q248,188 238,176 Q242,168 256,164 Z"></path>
+              <!-- مازندران -->
+              <path id="prov-mazandaran" data-province="مازندران" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M238,132 Q278,134 328,124 Q336,138 326,148 Q286,144 256,144 Q246,138 238,132 Z"></path>
+              <!-- گلستان -->
+              <path id="prov-golestan" data-province="گلستان" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M328,124 Q362,118 378,98 Q398,108 394,138 Q362,148 326,148 Q336,138 328,124 Z"></path>
+              <!-- خراسان شمالی -->
+              <path id="prov-north-kh" data-province="خراسان شمالی" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M394,104 Q438,100 472,118 Q468,148 446,158 Q412,154 394,138 Z"></path>
+              <!-- خراسان رضوی -->
+              <path id="prov-razavi" data-province="خراسان رضوی" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M472,118 Q522,130 562,154 Q572,196 554,248 Q518,262 464,248 Q442,204 446,158 Q468,148 472,118 Z"></path>
+              <!-- سمنان -->
+              <path id="prov-semnan" data-province="سمنان" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M298,154 Q346,148 394,138 Q412,154 446,158 Q442,204 428,224 Q362,226 302,212 Q294,182 298,154 Z"></path>
+              <!-- قم -->
+              <path id="prov-qom" data-province="قم" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M238,176 Q256,184 276,188 Q276,214 252,218 Q232,212 228,194 Z"></path>
+              <!-- مرکزی -->
+              <path id="prov-markazi" data-province="مرکزی" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M188,174 Q218,174 238,176 Q228,194 232,212 Q226,238 194,238 Q184,218 188,174 Z"></path>
+              <!-- لرستان -->
+              <path id="prov-lorestan" data-province="لرستان" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M144,240 Q176,240 198,238 Q208,268 196,288 Q166,294 146,292 Q152,268 144,240 Z"></path>
+              <!-- خوزستان -->
+              <path id="prov-khuzestan" data-province="خوزستان" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M114,292 Q156,292 196,288 Q212,328 206,368 Q174,382 138,382 Q114,358 104,324 Q102,306 114,292 Z"></path>
+              <!-- چهارمحال و بختیاری -->
+              <path id="prov-chaharmahal" data-province="چهارمحال و بختیاری" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M196,288 Q226,284 244,298 Q246,324 226,332 Q204,328 196,288 Z"></path>
+              <!-- اصفهان -->
+              <path id="prov-isfahan" data-province="اصفهان" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M232,212 Q266,214 302,212 Q334,224 338,284 Q306,314 252,310 Q238,284 226,238 Z"></path>
+              <!-- کهگیلویه و بویراحمد -->
+              <path id="prov-kohgiluyeh" data-province="کهگیلویه و بویراحمد" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M206,328 Q232,328 248,334 Q248,362 224,368 Q206,358 206,328 Z"></path>
+              <!-- بوشهر -->
+              <path id="prov-bushehr" data-province="بوشهر" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M192,374 Q218,368 236,386 Q256,424 274,452 Q256,464 236,448 Q206,424 188,392 Z"></path>
+              <!-- فارس -->
+              <path id="prov-fars" data-province="فارس" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M248,312 Q306,314 346,332 Q368,384 358,438 Q318,458 274,452 Q256,424 236,386 Q248,362 248,312 Z"></path>
+              <!-- یزد -->
+              <path id="prov-yazd" data-province="یزد" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M338,224 Q392,226 428,242 Q428,308 398,332 Q346,332 338,284 Z"></path>
+              <!-- خراسان جنوبی -->
+              <path id="prov-south-kh" data-province="خراسان جنوبی" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M428,242 Q492,254 554,248 Q548,316 522,346 Q464,348 428,318 Z"></path>
+              <!-- کرمان -->
+              <path id="prov-kerman" data-province="کرمان" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M346,332 Q398,332 428,318 Q464,348 468,424 Q426,448 368,438 Q358,384 346,332 Z"></path>
+              <!-- هرمزگان -->
+              <path id="prov-hormozgan" data-province="هرمزگان" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M274,452 Q318,458 368,438 Q426,448 456,464 Q442,494 404,484 Q368,468 328,484 Q292,478 274,452 Z"></path>
+              <!-- سیستان و بلوچستان -->
+              <path id="prov-sistan" data-province="سیستان و بلوچستان" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M464,348 Q522,346 564,358 Q582,428 576,496 Q526,506 468,486 Q456,464 468,424 Z"></path>
+
+              <!-- Lake Urmia (دریاچه ارومیه) -->
+              <path d="M98,68 Q112,64 118,82 Q116,104 102,108 Q92,94 98,68 Z" fill="#111822" stroke="#1E293B" stroke-width="1" pointer-events="none"></path>
+
+              <!-- Iranian Islands (Persian Gulf & Strait of Hormuz) -->
+              <circle id="isl-kharg" data-province="جزیره خارک" class="iran-province" stroke="#18181B" stroke-width="1.4" cx="192" cy="422" r="6"></circle>
+              <circle id="isl-lavan" data-province="جزیره لاوان" class="iran-province" stroke="#18181B" stroke-width="1.4" cx="272" cy="476" r="5.5"></circle>
+              <circle id="isl-kish" data-province="جزیره کیش" class="iran-province" stroke="#18181B" stroke-width="1.4" cx="298" cy="484" r="6.5"></circle>
+              <circle id="isl-siri" data-province="جزیره سیری" class="iran-province" stroke="#18181B" stroke-width="1.4" cx="318" cy="502" r="5"></circle>
+              <circle id="isl-abumusa" data-province="جزیره ابوموسی" class="iran-province" stroke="#18181B" stroke-width="1.4" cx="338" cy="508" r="6"></circle>
+              <circle id="isl-tonb" data-province="جزایر تنب بزرگ و کوچک" class="iran-province" stroke="#18181B" stroke-width="1.4" cx="358" cy="498" r="5.5"></circle>
+              <path id="isl-qeshm" data-province="جزیره قشم" class="iran-province" stroke="#18181B" stroke-width="1.4" d="M352,478 Q382,472 406,474 Q402,486 356,488 Z"></path>
+              <circle id="isl-hormoz" data-province="جزیره هرمز" class="iran-province" stroke="#18181B" stroke-width="1.4" cx="416" cy="478" r="5"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Selected Province Details & Summary -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div id="province-detail-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h3 id="selected-prov-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">تهران</h3>
+                <span id="selected-prov-updated" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">به‌روزرسانی: ۱۴۰۵/۱۰/۰۲ - ۱۸:۳۰</span>
+              </div>
+              <span id="selected-prov-badge" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm">امن</span>
+            </header>
+            <p id="selected-prov-note" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">
+              وضعیت عمومی در پایتخت عادی است و هیچ‌گونه حادثه امنیتی گزارش نشده است.
+            </p>
+          </div>
+
+          <!-- Quick Status Counts -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">استان‌های امن</span>
+              <span id="count-safe" class="font-headline text-headline-md text-map-safe tabular-nums">0</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">احتمال کم</span>
+              <span id="count-low" class="font-headline text-headline-md text-map-low tabular-nums">0</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">احتمال بالا</span>
+              <span id="count-high" class="font-headline text-headline-md text-map-high tabular-nums">0</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">درگیری فعال</span>
+              <span id="count-active" class="font-headline text-headline-md text-map-active tabular-nums">0</span>
+            </div>
+          </div>
+
+          <!-- Province Quick Selector -->
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <label for="province-select-public" class="font-label text-label-md text-on-surface">انتخاب سریع استان یا جزیره</label>
+            <select id="province-select-public" class="w-full rounded-sm bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Telegram Channel Integration Section -->
+    <section id="telegram-section" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm max-w-2xl">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-success inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">همگام‌سازی خودکار اخبار با کانال رسمی تلگرام</span>
+        </div>
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">کانال رسمی نبرد نهایی در تلگرام</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          تمامی گزارش‌های فوری و تحلیل‌های میدانی به‌صورت هم‌زمان از طریق کانال تلگرام <span class="font-mono text-mono-sm text-on-surface" dir="ltr">@nabard_nahaee</span> منتشر و در پایگاه داده وب‌سایت همگام‌سازی می‌شوند.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+        <button type="button" id="sync-telegram-public-btn" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">همگام‌سازی اکنون</span>
+        </button>
+        <a href="https://t.me/nabard_nahaee" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">عضویت در کانال تلگرام</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-dim border-t border-outline-variant py-gutter-lg mt-auto">
+    <div class="max-w-[1360px] mx-auto px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        © ۱۴۰۵ پایگاه خبری نبرد نهایی — تمامی حقوق محفوظ است.
+      </p>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="https://t.me/nabard_nahaee" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-surface-variant hover:text-primary">تلگرام</a>
+        <a href="#news-section" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">اخبار</a>
+        <a href="#map-section" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">نقشه وضعیت</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Article Reader Modal -->
+  <dialog id="article-modal" class="bg-surface-container text-on-surface border border-outline-variant rounded-lg p-0 max-w-3xl w-full backdrop:bg-surface-dim/80">
+    <div class="flex flex-col">
+      <header class="flex items-center justify-between gap-gutter-md p-gutter-lg border-b border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span id="modal-article-breaking" hidden class="px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm">خبر فوری</span>
+          <span id="modal-article-date" class="font-label text-label-md text-on-surface-variant tabular-nums"></span>
+        </div>
+        <button type="button" id="close-article-modal" aria-label="بستن خبر" class="p-gutter-xs rounded bg-surface-container-high text-on-surface hover:bg-surface-bright">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="p-gutter-lg flex flex-col gap-gutter-md max-h-[75vh] overflow-y-auto">
+        <img id="modal-article-img" src alt class="w-full h-64 sm:h-80 object-cover rounded-lg border border-outline-variant">
+        <h2 id="modal-article-title" class="font-headline text-headline-lg text-on-surface text-balance"></h2>
+        <div id="modal-article-body" class="font-body text-body-lg text-on-surface-variant leading-relaxed whitespace-pre-line text-pretty"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" hidden class="fixed bottom-gutter-lg left-gutter-lg z-50 bg-surface-container-highest text-on-surface border border-primary px-gutter-lg py-gutter-md rounded-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-primary" aria-hidden="true">info</span>
+    <span id="toast-text" class="font-label text-label-md"></span>
+  </div>
+
+  <script data-stitch-original-script="2618d1e6409b6c71===../../images/news_cover_1.jpg|||8ee625e6f17a8cfc===../../images/news_cover_2.jpg|||7f2413a20bfba7e3===../../images/news_cover_3.jpg|||6309f1f5745347c2===../../images/news_cover_4.jpg">
+    (function () {
+      const STORAGE_KEY = 'nabard_nahaee_state_v1';
+
+      const DEFAULT_ARTICLES = [
+        {
+          id: 'art-1',
+          title: 'گزارش اختصاصی: آماده‌باش کامل یگان‌های پدافندی و رصد مستمر تحولات مرزی',
+          body: 'بنابر گزارش‌های میدانی دریافتی از مراکز رصد خبری نبرد نهایی، تمامی سامانه‌های پایش و کنترل در محورهای غربی و جنوب‌غربی کشور در وضعیت آماده‌باش قرار دارند.\n\nمنابع آگاه اعلام کردند که هماهنگی کامل میان یگان‌های عملیاتی و مراکز فرماندهی برقرار است و هرگونه تحرک مشکوک در نوار مرزی به‌صورت لحظه‌ای رصد و تحلیل می‌شود. کارشناسان نظامی تاکید دارند که سطح بازدارندگی در بالاترین میزان خود قرار دارد.',
+          coverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrBbTLi1ICGvUWI91tVMX7saxqo4L_Ex1g5lvgdv4qTEG_3DnwN6g1QYX6-jg1vYVC3h6QKURcfCrGsMh_JOuwjRJwKN_iZr3HwdLGvLSw9AG9zhqWT54yYTsgc2BwaQrUiEF2TCA322B-GCvkveHRx4g19A94byU0VETnvglcvjS1kf1SfezWSt1xmtGgxb69pKPXDlvMTGfS3NmxEp44uxbG3PmkJpD0QUYoI4htddaBLefsWdMQ',
+          publishedAt: '2026-12-23T18:45:00',
+          displayDate: '۱۴۰۵/۱۰/۰۲ - ۱۸:۴۵',
+          isBreaking: true,
+          source: 'تحریریه نبرد نهایی'
+        },
+        {
+          id: 'art-2',
+          title: 'تحلیل وضعیت ارتفاعات شمال‌غرب و گزارش ترددهای مرزی در ۲۴ ساعت گذشته',
+          body: 'در جریان پایش ۲۴ ساعت گذشته در محورهای کوهستانی شمال‌غرب، تردد کاروان‌های لجستیکی و وضعیت جوی مناطق مرزی مورد بررسی دقیق قرار گرفت.\n\nگزارش‌های ارسالی نشان می‌دهد که با وجود کاهش دما در مناطق مرتفع، مسیرهای مواصلاتی اصلی باز بوده و نیروهای مستقر بر نقاط کلیدی اشراف کامل دارند.',
+          coverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrCBWYkLn3MQt-ZeXvfhd0CAG4ZiZq36gRbnICQU-H4tMZOsyCr_ThyTaV13tamE5b-gKnRTnZdo0l0M6dq4NgRmH9ZZ40CIWNb-4xJKoqTA9YYBFTXIZW2JNLus5q6NqvildkIJ7VtSM_oEID9D_0pFwDQYvAC8tvHmpRC9EiSg8HcPZVT0kXTTjQBxgXu9Ihcr1RH28icdfpQsgr6QLOFU46gcWwInNjQXfsNIR0AFFUeWRcgD',
+          publishedAt: '2026-12-23T16:20:00',
+          displayDate: '۱۴۰۵/۱۰/۰۲ - ۱۶:۲۰',
+          isBreaking: false,
+          source: 'بخش گزارش‌های منطقه‌ای'
+        },
+        {
+          id: 'art-3',
+          title: 'نشست خبری سخنگوی ارشد درباره آخرین وضعیت امنیتی و هماهنگی‌های منطقه‌ای',
+          body: 'سخنگوی ارشد در نشست خبری امروز با اشاره به تحولات اخیر تاکید کرد که امنیت داخلی کشور در ثبات کامل قرار دارد و تمامی گزارش‌های میدانی به‌صورت شفاف اطلاع‌رسانی خواهد شد.\n\nوی همچنین از فعال‌سازی سامانه اطلاع‌رسانی سریع برای مقابله با شایعات و اخبار جعلی خبر داد.',
+          coverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrDwQPK8x_w7Tlq_J5aM3mwxbKRqTe_T2xYGD6f4R5-3UMLF8e6G2raDy5CSEytrCIk9_yfaWOjH0QvuheJvrprYNx1jq3SbOL1Aw2Jl8opuvcSrChI0d6q-d2pkoEMiBD5fWXmx6e9ilgPk5G3O_U69NkybXqdomK2KzDPZnlwl9PxT9ChAL8ZernotfyKlC3nxRJXJ1-GcDYXNxxhlpRZyi66oxhTkMwEd4PUIq1ZUNu-C6Bg0lQ',
+          publishedAt: '2026-12-23T13:10:00',
+          displayDate: '۱۴۰۵/۱۰/۰۲ - ۱۳:۱۰',
+          isBreaking: true,
+          source: 'سرویس سیاسی'
+        },
+        {
+          id: 'art-4',
+          title: 'ارتقای شبکه مخابراتی و سامانه‌های هشدار سریع در نقاط استراتژیک',
+          body: 'فاز جدید شبکه ارتباطی امن و سامانه‌های راداری هشدار سریع در چند استان کلیدی با موفقیت راه‌اندازی و تست شد.\n\nاین سامانه امکان انتقال داده‌های میدانی و هشدارهای فوری را در کمتر از چند ثانیه به مراکز تصمیم‌گیری فراهم می‌کند.',
+          coverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrC8CLKfmj6JsfRFM0dnFMXmE_Fz6CgLgBhv3Abl4AcGWu2Xxtrn_f6Ft22Y4pS3ROXD4Z2h07En7vdWrIHY695VhzmeT8PZ8My5JQBQ_1OQ9X9ipevyRtP0EvLBdQphYT3srTxmERTNVqgkHg39mxcRE_EGSaySjYTqyDuBe9dTz4IqEUH05YPXf514RWbsmPuWbJg1eJC1BHEB3Ux4-3Q6B-NtHJVtcj1ufODwVMPp-L7pW0xoLQ',
+          publishedAt: '2026-12-23T10:05:00',
+          displayDate: '۱۴۰۵/۱۰/۰۲ - ۱۰:۰۵',
+          isBreaking: false,
+          source: 'فناوری و دفاع'
+        }
+      ];
+
+      const DEFAULT_PROVINCES = {
+        'تهران': { status: 'safe', note: 'وضعیت عمومی در پایتخت عادی است و هیچ‌گونه حادثه امنیتی گزارش نشده است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۳۰' },
+        'البرز': { status: 'safe', note: 'آرامش کامل در تمامی محورهای استان البرز برقرار است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۰۰' },
+        'قم': { status: 'safe', note: 'وضعیت پایدار و امن گزارش شده است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۴۵' },
+        'قزوین': { status: 'safe', note: 'تمامی محورهای مواصلاتی در وضعیت عادی قرار دارند.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۳۰' },
+        'گیلان': { status: 'safe', note: 'وضعیت امن و پایدار در نوار ساحلی و شهرهای استان.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۱۰' },
+        'مازندران': { status: 'safe', note: 'شرایط عادی و بدون گزارش امنیتی.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۰۰' },
+        'گلستان': { status: 'safe', note: 'مرزهای شمالی استان در آرامش کامل قرار دارند.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۶:۵۰' },
+        'خراسان شمالی': { status: 'safe', note: 'وضعیت پایدار است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۶:۴۰' },
+        'خراسان رضوی': { status: 'low', note: 'پایش ترددهای مرزی در شرق با حساسیت عادی در حال انجام است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۱۰' },
+        'خراسان جنوبی': { status: 'safe', note: 'وضعیت امن گزارش شده است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۶:۲۰' },
+        'سمنان': { status: 'safe', note: 'شرایط عادی است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۶:۰۰' },
+        'یزد': { status: 'safe', note: 'وضعیت امن و پایدار.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۵:۵۰' },
+        'اصفهان': { status: 'low', note: 'آماده‌باش احتیاطی در مراکز حساس صنعتی و پدافندی.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۲۰' },
+        'فارس': { status: 'safe', note: 'تمامی نقاط استان در وضعیت امن قرار دارند.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۵:۴۰' },
+        'بوشهر': { status: 'low', note: 'گشت‌های دریایی و پدافند ساحلی در حال رصد عادی هستند.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۵۵' },
+        'هرمزگان': { status: 'high', note: 'تحرکات دریایی در تنگه هرمز تحت رصد ویژه و هشدار سطح بالا قرار دارد.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۴۰' },
+        'خوزستان': { status: 'high', note: 'افزایش سطح هوشیاری در نوار مرزی جنوب‌غرب و تاسیسات حیاتی.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۳۵' },
+        'ایلام': { status: 'low', note: 'رصد مستمر مرزهای غربی بدون گزارش درگیری.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۲۰' },
+        'کرمانشاه': { status: 'high', note: 'گزارش تحرکات مرزی و استقرار نیروهای احتیاطی در ارتفاعات غربی.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۲۵' },
+        'کردستان': { status: 'active', note: 'درگیری پراکنده در برخی نقاط مرزی گزارش شده و عملیات پاکسازی ادامه دارد.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۴۲' },
+        'آذربایجان غربی': { status: 'active', note: 'درگیری فعال در محورهای مرزی شمال‌غرب گزارش شده است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۴۴' },
+        'آذربایجان شرقی': { status: 'low', note: 'ترددها در مرزهای شمالی تحت کنترل و رصد است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۱۵' },
+        'اردبیل': { status: 'safe', note: 'وضعیت آرام و امن است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۶:۳۰' },
+        'زنجان': { status: 'safe', note: 'شرایط عادی گزارش شده است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۶:۱۰' },
+        'همدان': { status: 'safe', note: 'وضعیت پایدار و امن.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۶:۰۵' },
+        'مرکزی': { status: 'safe', note: 'وضعیت عادی است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۵:۵۵' },
+        'لرستان': { status: 'safe', note: 'شرایط آرام و بدون حادثه.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۵:۴۵' },
+        'چهارمحال و بختیاری': { status: 'safe', note: 'وضعیت امن.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۵:۳۰' },
+        'کهگیلویه و بویراحمد': { status: 'safe', note: 'وضعیت امن.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۵:۲۰' },
+        'کرمان': { status: 'low', note: 'پایش محورهای جنوب‌شرق با حساسیت عادی ادامه دارد.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۰۵' },
+        'سیستان و بلوچستان': { status: 'high', note: 'هشدار سطح بالا در نوار مرزی جنوب‌شرق و تشدید گشت‌های امنیتی.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۱۵' },
+        'جزیره کیش': { status: 'safe', note: 'وضعیت امن و عادی در جزیره کیش برقرار است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۱۰' },
+        'جزیره قشم': { status: 'low', note: 'رصد عادی ترددهای دریایی در تنگه هرمز.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۱۵' },
+        'جزیره ابوموسی': { status: 'high', note: 'آماده‌باش یگان‌های دریایی و پدافندی در خلیج فارس.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۳۸' },
+        'جزایر تنب بزرگ و کوچک': { status: 'high', note: 'پایش مستمر آبراه‌های استراتژیک تنگه هرمز.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۳۶' },
+        'جزیره خارک': { status: 'low', note: 'تاسیسات نفتی و اسکله‌ها تحت حفاظت کامل قرار دارند.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۰۰' },
+        'جزیره لاوان': { status: 'safe', note: 'وضعیت پایدار و امن گزارش شده است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۴۰' },
+        'جزیره سیری': { status: 'low', note: 'رصد عادی منطقه دریایی خلیج فارس.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۴۵' },
+        'جزیره هرمز': { status: 'low', note: 'تردد شناورها در مسیر عادی قرار دارد.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۵۰' }
+      };
+
+      const STATUS_META = {
+        safe: { label: 'امن (سفید)', fill: '#FFFFFF', badgeClass: 'bg-map-safe text-on-secondary' },
+        low: { label: 'احتمال کم درگیری (زرد)', fill: '#FACC15', badgeClass: 'bg-map-low text-on-warning' },
+        high: { label: 'احتمال بالای درگیری (نارنجی)', fill: '#F97316', badgeClass: 'bg-map-high text-surface-dim' },
+        active: { label: 'درگیری فعال گزارش شده (قرمز)', fill: '#EF4444', badgeClass: 'bg-map-active text-on-primary' }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              articles: Array.isArray(parsed.articles) ? parsed.articles : DEFAULT_ARTICLES,
+              provinces: parsed.provinces ? { ...DEFAULT_PROVINCES, ...parsed.provinces } : DEFAULT_PROVINCES,
+              settings: parsed.settings || { supabaseUrl: '', supabaseAnonKey: '', telegramWebhook: '' }
+            };
+          }
+        } catch (e) {}
+        return {
+          articles: DEFAULT_ARTICLES,
+          provinces: DEFAULT_PROVINCES,
+          settings: { supabaseUrl: '', supabaseAnonKey: '', telegramWebhook: '' }
+        };
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+      let currentFilter = 'all';
+      let searchQuery = '';
+      let selectedProvince = 'تهران';
+
+      function showToast(msg) {
+        const el = document.getElementById('toast-banner');
+        const txt = document.getElementById('toast-text');
+        txt.textContent = msg;
+        el.hidden = false;
+        setTimeout(() => { el.hidden = true; }, 3200);
+      }
+
+      function renderTicker() {
+        const track = document.getElementById('breaking-ticker-track');
+        const breaking = state.articles.filter(a => a.isBreaking);
+        const list = breaking.length ? breaking : state.articles.slice(0, 3);
+        const itemsHtml = list.map(a => `
+          <button type="button" data-open-id="${a.id}" class="inline-flex items-center gap-gutter-sm text-body-md text-on-surface hover:text-primary whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+            <span>${a.title}</span>
+          </button>
+        `).join('');
+        track.innerHTML = itemsHtml + itemsHtml;
+        track.querySelectorAll('[data-open-id]').forEach(btn => {
+          btn.addEventListener('click', () => openArticleModal(btn.getAttribute('data-open-id')));
+        });
+      }
+
+      function renderNews() {
+        const sorted = [...state.articles].sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+        const filtered = sorted.filter(a => {
+          if (currentFilter === 'breaking' && !a.isBreaking) return false;
+          if (searchQuery.trim()) {
+            const q = searchQuery.trim().toLowerCase();
+            return a.title.toLowerCase().includes(q) || a.body.toLowerCase().includes(q);
+          }
+          return true;
+        });
+
+        const leadSlot = document.getElementById('lead-article-slot');
+        const grid = document.getElementById('news-grid');
+
+        if (!filtered.length) {
+          leadSlot.innerHTML = '';
+          grid.innerHTML = `<div class="col-span-full bg-surface-container border border-outline-variant rounded-lg p-gutter-xl text-center text-on-surface-variant font-body text-body-lg">خبری با این مشخصات یافت نشد.</div>`;
+          return;
+        }
+
+        const lead = filtered[0];
+        const rest = filtered.slice(1);
+
+        leadSlot.innerHTML = `
+          <article role="button" tabindex="0" data-open-id="${lead.id}" class="bg-surface-container border border-outline-variant hover:border-primary transition-colors duration-state-change rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 cursor-pointer">
+            <div class="lg:col-span-7 h-64 lg:h-80 bg-surface-container-highest">
+              <img src="${lead.coverImage}" alt="${lead.title}" class="w-full h-full object-cover">
+            </div>
+            <div class="lg:col-span-5 p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  ${lead.isBreaking ? '<span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm">خبر فوری</span>' : '<span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">گزارش ویژه</span>'}
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums">${lead.displayDate}</span>
+                </div>
+                <h2 class="font-headline text-headline-lg text-on-surface text-balance">${lead.title}</h2>
+                <p class="font-body text-body-md text-on-surface-variant line-clamp-3 text-pretty">${lead.body}</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+                <span class="font-label text-label-md text-on-surface-variant">${lead.source || 'نبرد نهایی'}</span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-primary-container">
+                  مطالعه کامل خبر
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+
+        grid.innerHTML = rest.map(a => `
+          <article role="button" tabindex="0" data-open-id="${a.id}" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden hover:border-primary transition-colors duration-state-change cursor-pointer flex flex-col h-full">
+            <div class="h-48 bg-surface-container-highest shrink-0">
+              <img src="${a.coverImage}" alt="${a.title}" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col justify-between flex-1 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  ${a.isBreaking ? '<span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary font-label text-label-sm">خبر فوری</span>' : '<span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">اخبار</span>'}
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums">${a.displayDate}</span>
+                </header>
+                <h3 class="font-title text-title-lg text-on-surface text-balance">${a.title}</h3>
+                <p class="font-body text-body-md text-on-surface-variant line-clamp-2 text-pretty">${a.body}</p>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-primary-container pt-gutter-sm border-t border-outline-variant">
+                مشاهده متن کامل
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              </span>
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('[data-open-id]').forEach(card => {
+          card.addEventListener('click', () => openArticleModal(card.getAttribute('data-open-id')));
+        });
+      }
+
+      function openArticleModal(id) {
+        const art = state.articles.find(a => a.id === id);
+        if (!art) return;
+        const modal = document.getElementById('article-modal');
+        document.getElementById('modal-article-title').textContent = art.title;
+        document.getElementById('modal-article-body').textContent = art.body;
+        document.getElementById('modal-article-date').textContent = art.displayDate;
+        document.getElementById('modal-article-img').src = art.coverImage;
+        document.getElementById('modal-article-img').alt = art.title;
+        document.getElementById('modal-article-breaking').hidden = !art.isBreaking;
+        modal.showModal();
+      }
+
+      function renderMap() {
+        const counts = { safe: 0, low: 0, high: 0, active: 0 };
+        const select = document.getElementById('province-select-public');
+        select.innerHTML = '';
+
+        document.querySelectorAll('.iran-province').forEach(path => {
+          const provName = path.getAttribute('data-province');
+          const info = state.provinces[provName] || { status: 'safe', note: 'وضعیت عادی گزارش شده است.', updated: '۱۴۰۵/۱۰/۰۲' };
+          const meta = STATUS_META[info.status] || STATUS_META.safe;
+          path.setAttribute('fill', meta.fill);
+          counts[info.status] = (counts[info.status] || 0) + 1;
+
+          if (provName === selectedProvince) {
+            path.setAttribute('stroke', '#DC2626');
+            path.setAttribute('stroke-width', '3');
+          } else {
+            path.setAttribute('stroke', '#18181B');
+            path.setAttribute('stroke-width', '1.5');
+          }
+
+          const opt = document.createElement('option');
+          opt.value = provName;
+          opt.textContent = `${provName} — ${meta.label}`;
+          if (provName === selectedProvince) opt.selected = true;
+          select.appendChild(opt);
+        });
+
+        document.getElementById('count-safe').textContent = counts.safe;
+        document.getElementById('count-low').textContent = counts.low;
+        document.getElementById('count-high').textContent = counts.high;
+        document.getElementById('count-active').textContent = counts.active;
+
+        const selInfo = state.provinces[selectedProvince] || { status: 'safe', note: 'وضعیت عادی.', updated: '۱۴۰۵/۱۰/۰۲' };
+        const selMeta = STATUS_META[selInfo.status] || STATUS_META.safe;
+        document.getElementById('selected-prov-name').textContent = selectedProvince;
+        document.getElementById('selected-prov-updated').textContent = `به‌روزرسانی: ${selInfo.updated}`;
+        document.getElementById('selected-prov-note').textContent = selInfo.note;
+        const badge = document.getElementById('selected-prov-badge');
+        badge.textContent = selMeta.label;
+        badge.className = `px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm ${selMeta.badgeClass}`;
+      }
+
+      // Event bindings
+      const mapTooltip = document.getElementById('map-tooltip');
+      document.querySelectorAll('.iran-province').forEach(path => {
+        path.addEventListener('click', () => {
+          selectedProvince = path.getAttribute('data-province');
+          renderMap();
+        });
+        path.addEventListener('mouseenter', () => {
+          const provName = path.getAttribute('data-province');
+          const info = state.provinces[provName] || { status: 'safe' };
+          const meta = STATUS_META[info.status] || STATUS_META.safe;
+          mapTooltip.textContent = `${provName} — ${meta.label}`;
+          mapTooltip.hidden = false;
+        });
+        path.addEventListener('mousemove', (e) => {
+          mapTooltip.style.left = (e.clientX + 12) + 'px';
+          mapTooltip.style.top = (e.clientY - 28) + 'px';
+        });
+        path.addEventListener('mouseleave', () => {
+          mapTooltip.hidden = true;
+        });
+      });
+
+      document.getElementById('province-select-public').addEventListener('change', (e) => {
+        selectedProvince = e.target.value;
+        renderMap();
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            const active = b.getAttribute('data-filter') === currentFilter;
+            b.className = active
+              ? 'filter-btn px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-md'
+              : 'filter-btn px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-md';
+          });
+          renderNews();
+        });
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderNews();
+      });
+
+      document.getElementById('close-article-modal').addEventListener('click', () => {
+        document.getElementById('article-modal').close();
+      });
+
+      document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+        const drawer = document.getElementById('mobile-nav-drawer');
+        drawer.hidden = !drawer.hidden;
+      });
+
+      document.getElementById('sync-telegram-public-btn').addEventListener('click', () => {
+        showToast('درخواست همگام‌سازی با کانال @nabard_nahaee بررسی شد؛ تمامی اخبار به‌روز هستند.');
+      });
+
+      document.getElementById('open-admin-btn').addEventListener('click', () => {
+        showToast('برای مدیریت اخبار و نقشه، از صفحه «پنل مدیریت» در کنار این صفحه استفاده کنید.');
+      });
+
+      document.getElementById('mobile-admin-btn').addEventListener('click', () => {
+        showToast('برای مدیریت اخبار و نقشه، از صفحه «پنل مدیریت» استفاده کنید.');
+      });
+
+      window.addEventListener('storage', () => {
+        state = loadState();
+        renderTicker();
+        renderNews();
+        renderMap();
+      });
+
+      renderTicker();
+      renderNews();
+      renderMap();
+    })();
+  </script>
+
+
+</body></html>

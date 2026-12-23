@@ -1,0 +1,618 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نبرد نهایی | پنل مدیریت و کنترل محتوا</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f0516b6b56025e9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DC2626',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#991B1B',
+        'on-primary-container': '#FEE2E2',
+        'secondary': '#E4E4E7',
+        'on-secondary': '#18181B',
+        'background': '#0F0F12',
+        'on-background': '#FAFAFA',
+        'surface': '#141417',
+        'surface-dim': '#09090B',
+        'surface-bright': '#27272C',
+        'surface-container-lowest': '#09090B',
+        'surface-container-low': '#18181B',
+        'surface-container': '#1E1E22',
+        'surface-container-high': '#27272C',
+        'surface-container-highest': '#323238',
+        'on-surface': '#FAFAFA',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#52525B',
+        'outline-variant': '#2E2E34',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#FACC15',
+        'on-warning': '#18181B',
+        'map-safe': '#FFFFFF',
+        'map-low': '#FACC15',
+        'map-high': '#F97316',
+        'map-active': '#EF4444',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '900' }],
+        'display-lg-mobile': ['26px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '900' }],
+        'headline-lg': ['28px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Admin Top Bar -->
+  <header class="bg-surface-dim border-b border-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded bg-primary flex items-center justify-center border border-primary-container shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-on-primary text-title-lg">shield_lock</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">پنل مدیریت نبرد نهایی</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">مدیریت اخبار، نقشه وضعیت ایران، تلگرام و Supabase</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span id="admin-auth-status" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm border border-outline-variant">ورود تایید شده</span>
+        <button type="button" id="logout-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>خروج امن</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Protected Login Gate (Hidden once logged in; toggleable via Logout) -->
+  <section id="login-gate" hidden class="flex-1 flex items-center justify-center p-gutter-lg">
+    <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl max-w-md w-full flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-md text-on-surface">احراز هویت مدیر سیستم</h1>
+        <p class="font-body text-body-md text-on-surface-variant">دسترسی به داشبورد مدیریت تنها از طریق حساب مدیر مجاز (Supabase Auth) امکان‌پذیر است.</p>
+      </div>
+      <form id="admin-login-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">ایمیل مدیر</span>
+          <input id="login-email" type="email" value="admin@nabardnahaee.ir" required class="rounded-sm bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-sm focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">رمز عبور</span>
+          <input id="login-password" type="password" value="Nabard@2026" required class="rounded-sm bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-sm focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <button type="submit" class="w-full py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">
+          ورود به داشبورد مدیریت
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Admin Dashboard Workspace -->
+  <div id="admin-workspace" class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+    <!-- Sidebar Tabs -->
+    <aside class="lg:col-span-3 bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+      <button type="button" data-tab="articles" class="admin-tab flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg text-right">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">article</span>
+        <span>مدیریت اخبار</span>
+      </button>
+      <button type="button" data-tab="map" class="admin-tab flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg text-right">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+        <span>وضعیت نقشه ایران</span>
+      </button>
+      <button type="button" data-tab="integrations" class="admin-tab flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg text-right">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync_alt</span>
+        <span>تلگرام و Supabase</span>
+      </button>
+    </aside>
+
+    <!-- Main Tab Panels -->
+    <main class="lg:col-span-9 flex flex-col gap-gutter-lg">
+
+      <!-- TAB 1: Articles CRUD + Image Upload + Breaking News -->
+      <section id="tab-articles" class="flex flex-col gap-gutter-lg">
+        <!-- Add / Edit Article Form -->
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 id="form-heading" class="font-headline text-headline-md text-on-surface">انتشار خبر جدید</h2>
+            <button type="button" id="reset-form-btn" hidden class="font-label text-label-md text-on-surface-variant hover:text-on-surface">انصراف از ویرایش</button>
+          </div>
+          <form id="article-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <input type="hidden" id="edit-article-id" value>
+            <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">تیتر خبر</span>
+              <input id="art-title" type="text" required placeholder="تیتر اصلی خبر را وارد کنید..." class="rounded-sm bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-sm focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">متن کامل خبر</span>
+              <textarea id="art-body" rows="4" required placeholder="متن کامل گزارش خبری..." class="rounded-sm bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-sm focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">آپلود تصویر کاور</span>
+              <input id="art-image-file" type="file" accept="image/*" class="rounded-sm bg-surface-container-low border border-outline-variant text-on-surface px-gutter-sm py-gutter-xs text-label-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">منبع خبر</span>
+              <input id="art-source" type="text" value="تحریریه نبرد نهایی" class="rounded-sm bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-sm focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input id="art-breaking" type="checkbox" class="rounded-sm bg-surface-container-low border-outline-variant text-primary focus:ring-primary">
+                <span class="font-label text-label-lg text-on-surface">علامت‌گذاری به عنوان «خبر فوری» (نمایش در نوار متحرک)</span>
+              </label>
+              <button type="submit" id="save-article-btn" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">publish</span>
+                <span>ذخیره و انتشار خبر</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Existing Articles List -->
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-headline-md text-on-surface">لیست اخبار منتشر شده</h3>
+          <div id="admin-articles-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Regional Map Status Editor -->
+      <section id="tab-map" hidden class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface">مدیریت دستی وضعیت استان‌های ایران</h2>
+          <p class="font-body text-body-md text-on-surface-variant">وضعیت هر استان را بین چهار سطح امن (سفید)، احتمال کم (زرد)، احتمال بالا (نارنجی) و درگیری فعال (قرمز) تغییر دهید.</p>
+        </div>
+
+        <form id="province-editor-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md bg-surface-container-low p-gutter-lg rounded-lg border border-outline-variant">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">انتخاب استان</span>
+            <select id="admin-prov-select" class="rounded-sm bg-surface-container border border-outline-variant text-on-surface px-gutter-md py-gutter-sm focus:border-primary focus:ring-1 focus:ring-primary"></select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">سطح وضعیت جدید</span>
+            <select id="admin-prov-status" class="rounded-sm bg-surface-container border border-outline-variant text-on-surface px-gutter-md py-gutter-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="safe">سفید — امن (Safe)</option>
+              <option value="low">زرد — احتمال کم درگیری</option>
+              <option value="high">نارنجی — احتمال بالای درگیری</option>
+              <option value="active">قرمز — درگیری فعال گزارش شده</option>
+            </select>
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">توضیحات میدانی استان</span>
+            <input id="admin-prov-note" type="text" class="rounded-sm bg-surface-container border border-outline-variant text-on-surface px-gutter-md py-gutter-sm focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <div class="md:col-span-2 flex justify-end">
+            <button type="submit" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+              <span>به‌روزرسانی وضعیت نقشه</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="admin-province-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-sm">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- TAB 3: Telegram & Supabase Secure Integration -->
+      <section id="tab-integrations" hidden class="flex flex-col gap-gutter-lg">
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface">اتصال به کانال تلگرام (https://t.me/nabard_nahaee)</h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            برای امنیت کامل، توکن ربات تلگرام فقط در سمت سرور (Supabase Edge Function) نگهداری می‌شود و در کد فرانت‌اند قرار نمی‌گیرد.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">آدرس کانال تلگرام</span>
+              <input type="url" value="https://t.me/nabard_nahaee" readonly dir="ltr" class="font-mono text-mono-sm rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-sm">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">آدرس Webhook / Edge Function</span>
+              <input id="cfg-telegram-webhook" type="url" placeholder="https://your-project.supabase.co/functions/v1/telegram-sync" dir="ltr" class="font-mono text-mono-sm rounded-sm bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-sm">
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <button type="button" id="simulate-tg-sync-btn" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+              <span>دریافت آخرین پست تلگرام</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface">پیکربندی پایگاه داده و احراز هویت Supabase</h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            فقط کلید عمومی <span class="font-mono text-mono-sm text-on-surface" dir="ltr">ANON_KEY</span> را وارد کنید. هرگز کلید <span class="font-mono text-mono-sm text-primary" dir="ltr">SERVICE_ROLE_KEY</span> را در مرورگر وارد نکنید.
+          </p>
+          <form id="supabase-config-form" class="grid grid-cols-1 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Supabase Project URL</span>
+              <input id="cfg-supabase-url" type="url" placeholder="https://xyzcompany.supabase.co" dir="ltr" class="font-mono text-mono-sm rounded-sm bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-sm">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Supabase Anon Public Key</span>
+              <input id="cfg-supabase-anon" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." dir="ltr" class="font-mono text-mono-sm rounded-sm bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-sm">
+            </label>
+            <div class="flex justify-end">
+              <button type="submit" class="px-gutter-xl py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-lg">
+                ذخیره تنظیمات اتصال
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="admin-toast" hidden class="fixed bottom-gutter-lg left-gutter-lg z-50 bg-surface-container-highest text-on-surface border border-primary px-gutter-lg py-gutter-md rounded-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>
+    <span id="admin-toast-text" class="font-label text-label-md"></span>
+  </div>
+
+  <script data-stitch-original-script="2618d1e6409b6c71===../../images/news_cover_1.jpg|||2618d1e6409b6c71===../../images/news_cover_1.jpg|||6309f1f5745347c2===../../images/news_cover_4.jpg">
+    (function () {
+      const STORAGE_KEY = 'nabard_nahaee_state_v1';
+      let uploadedImageData = '';
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return {
+          articles: [
+            {
+              id: 'art-1',
+              title: 'گزارش اختصاصی: آماده‌باش کامل یگان‌های پدافندی و رصد مستمر تحولات مرزی',
+              body: 'بنابر گزارش‌های میدانی دریافتی از مراکز رصد خبری نبرد نهایی، تمامی سامانه‌های پایش و کنترل در محورهای غربی و جنوب‌غربی کشور در وضعیت آماده‌باش قرار دارند.',
+              coverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrBbTLi1ICGvUWI91tVMX7saxqo4L_Ex1g5lvgdv4qTEG_3DnwN6g1QYX6-jg1vYVC3h6QKURcfCrGsMh_JOuwjRJwKN_iZr3HwdLGvLSw9AG9zhqWT54yYTsgc2BwaQrUiEF2TCA322B-GCvkveHRx4g19A94byU0VETnvglcvjS1kf1SfezWSt1xmtGgxb69pKPXDlvMTGfS3NmxEp44uxbG3PmkJpD0QUYoI4htddaBLefsWdMQ',
+              publishedAt: '2026-12-23T18:45:00',
+              displayDate: '۱۴۰۵/۱۰/۰۲ - ۱۸:۴۵',
+              isBreaking: true,
+              source: 'تحریریه نبرد نهایی'
+            }
+          ],
+          provinces: {
+            'تهران': { status: 'safe', note: 'وضعیت عمومی در پایتخت عادی است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۳۰' },
+            'آذربایجان غربی': { status: 'active', note: 'درگیری فعال در محورهای مرزی شمال‌غرب گزارش شده است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۴۴' },
+            'کردستان': { status: 'active', note: 'درگیری پراکنده در برخی نقاط مرزی گزارش شده است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۴۲' },
+            'هرمزگان': { status: 'high', note: 'تحرکات دریایی تحت رصد ویژه قرار دارد.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۴۰' },
+            'خوزستان': { status: 'high', note: 'افزایش سطح هوشیاری در نوار مرزی جنوب‌غرب.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۳۵' },
+            'اصفهان': { status: 'low', note: 'آماده‌باش احتیاطی در مراکز حساس.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۲۰' },
+            'جزیره کیش': { status: 'safe', note: 'وضعیت امن و عادی در جزیره کیش برقرار است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۱۰' },
+            'جزیره قشم': { status: 'low', note: 'رصد عادی ترددهای دریایی در تنگه هرمز.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۱۵' },
+            'جزیره ابوموسی': { status: 'high', note: 'آماده‌باش یگان‌های دریایی و پدافندی در خلیج فارس.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۳۸' },
+            'جزایر تنب بزرگ و کوچک': { status: 'high', note: 'پایش مستمر آبراه‌های استراتژیک تنگه هرمز.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۳۶' },
+            'جزیره خارک': { status: 'low', note: 'تاسیسات نفتی و اسکله‌ها تحت حفاظت کامل قرار دارند.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۸:۰۰' },
+            'جزیره لاوان': { status: 'safe', note: 'وضعیت پایدار و امن گزارش شده است.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۴۰' },
+            'جزیره سیری': { status: 'low', note: 'رصد عادی منطقه دریایی خلیج فارس.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۴۵' },
+            'جزیره هرمز': { status: 'low', note: 'تردد شناورها در مسیر عادی قرار دارد.', updated: '۱۴۰۵/۱۰/۰۲ - ۱۷:۵۰' }
+          },
+          settings: { supabaseUrl: '', supabaseAnonKey: '', telegramWebhook: '' }
+        };
+      }
+
+      function saveState(st) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+
+      function showToast(msg) {
+        const el = document.getElementById('admin-toast');
+        document.getElementById('admin-toast-text').textContent = msg;
+        el.hidden = false;
+        setTimeout(() => { el.hidden = true; }, 3000);
+      }
+
+      // Tabs
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          document.querySelectorAll('.admin-tab').forEach(b => {
+            const active = b.getAttribute('data-tab') === target;
+            b.className = active
+              ? 'admin-tab flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg text-right'
+              : 'admin-tab flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg text-right';
+          });
+          document.getElementById('tab-articles').hidden = target !== 'articles';
+          document.getElementById('tab-map').hidden = target !== 'map';
+          document.getElementById('tab-integrations').hidden = target !== 'integrations';
+        });
+      });
+
+      // Auth Gate Toggle
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        document.getElementById('admin-workspace').hidden = true;
+        document.getElementById('login-gate').hidden = false;
+        document.getElementById('admin-auth-status').textContent = 'خارج شده';
+      });
+
+      document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('login-gate').hidden = true;
+        document.getElementById('admin-workspace').hidden = false;
+        document.getElementById('admin-auth-status').textContent = 'ورود تایید شده';
+        showToast('ورود مدیر با موفقیت انجام شد.');
+      });
+
+      // Image Upload via FileReader
+      document.getElementById('art-image-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          uploadedImageData = reader.result;
+          showToast('تصویر کاور با موفقیت بارگذاری شد.');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function renderArticlesList() {
+        const list = document.getElementById('admin-articles-list');
+        const sorted = [...state.articles].sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+        list.innerHTML = sorted.map(a => `
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <img src="${a.coverImage}" alt="" class="w-16 h-12 object-cover rounded-sm shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  ${a.isBreaking ? '<span class="px-gutter-xs py-0.5 rounded-sm bg-primary-container text-on-primary font-label text-label-sm">فوری</span>' : ''}
+                  <span class="font-title text-title-md text-on-surface">${a.title}</span>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums">${a.displayDate} — ${a.source}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-toggle-breaking="${a.id}" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm">تغییر وضعیت فوری</button>
+              <button type="button" data-edit-art="${a.id}" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm">ویرایش</button>
+              <button type="button" data-del-art="${a.id}" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container hover:bg-primary font-label text-label-sm">حذف</button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-toggle-breaking]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-toggle-breaking');
+            const art = state.articles.find(x => x.id === id);
+            if (art) {
+              art.isBreaking = !art.isBreaking;
+              saveState(state);
+              renderArticlesList();
+              showToast('وضعیت خبر فوری به‌روزرسانی شد.');
+            }
+          });
+        });
+
+        list.querySelectorAll('[data-edit-art]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-edit-art');
+            const art = state.articles.find(x => x.id === id);
+            if (!art) return;
+            document.getElementById('edit-article-id').value = art.id;
+            document.getElementById('art-title').value = art.title;
+            document.getElementById('art-body').value = art.body;
+            document.getElementById('art-source').value = art.source || '';
+            document.getElementById('art-breaking').checked = !!art.isBreaking;
+            document.getElementById('form-heading').textContent = 'ویرایش خبر';
+            document.getElementById('reset-form-btn').hidden = false;
+          });
+        });
+
+        list.querySelectorAll('[data-del-art]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-art');
+            state.articles = state.articles.filter(x => x.id !== id);
+            saveState(state);
+            renderArticlesList();
+            showToast('خبر با موفقیت حذف شد.');
+          });
+        });
+      }
+
+      document.getElementById('reset-form-btn').addEventListener('click', () => {
+        document.getElementById('article-form').reset();
+        document.getElementById('edit-article-id').value = '';
+        document.getElementById('form-heading').textContent = 'انتشار خبر جدید';
+        document.getElementById('reset-form-btn').hidden = true;
+        uploadedImageData = '';
+      });
+
+      document.getElementById('article-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('edit-article-id').value;
+        const title = document.getElementById('art-title').value.trim();
+        const body = document.getElementById('art-body').value.trim();
+        const source = document.getElementById('art-source').value.trim() || 'تحریریه نبرد نهایی';
+        const isBreaking = document.getElementById('art-breaking').checked;
+
+        if (editId) {
+          const art = state.articles.find(x => x.id === editId);
+          if (art) {
+            art.title = title;
+            art.body = body;
+            art.source = source;
+            art.isBreaking = isBreaking;
+            if (uploadedImageData) art.coverImage = uploadedImageData;
+          }
+          showToast('تغییرات خبر با موفقیت ذخیره شد.');
+        } else {
+          const now = new Date();
+          state.articles.unshift({
+            id: 'art-' + Date.now(),
+            title,
+            body,
+            coverImage: uploadedImageData || 'https://lh3.googleusercontent.com/aida/ALJJyrBbTLi1ICGvUWI91tVMX7saxqo4L_Ex1g5lvgdv4qTEG_3DnwN6g1QYX6-jg1vYVC3h6QKURcfCrGsMh_JOuwjRJwKN_iZr3HwdLGvLSw9AG9zhqWT54yYTsgc2BwaQrUiEF2TCA322B-GCvkveHRx4g19A94byU0VETnvglcvjS1kf1SfezWSt1xmtGgxb69pKPXDlvMTGfS3NmxEp44uxbG3PmkJpD0QUYoI4htddaBLefsWdMQ',
+            publishedAt: now.toISOString(),
+            displayDate: '۱۴۰۵/۱۰/۰۲ - ' + now.toTimeString().slice(0, 5),
+            isBreaking,
+            source
+          });
+          showToast('خبر جدید با موفقیت منتشر شد.');
+        }
+        saveState(state);
+        document.getElementById('reset-form-btn').click();
+        renderArticlesList();
+      });
+
+      // Regional Map Editor
+      const STATUS_LABELS = {
+        safe: { text: 'امن (سفید)', cls: 'bg-map-safe text-on-secondary' },
+        low: { text: 'احتمال کم (زرد)', cls: 'bg-map-low text-on-warning' },
+        high: { text: 'احتمال بالا (نارنجی)', cls: 'bg-map-high text-surface-dim' },
+        active: { text: 'درگیری فعال (قرمز)', cls: 'bg-map-active text-on-primary' }
+      };
+
+      function renderProvincesEditor() {
+        const select = document.getElementById('admin-prov-select');
+        const grid = document.getElementById('admin-province-grid');
+        const names = Object.keys(state.provinces);
+        select.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join('');
+        grid.innerHTML = names.map(n => {
+          const p = state.provinces[n];
+          const meta = STATUS_LABELS[p.status] || STATUS_LABELS.safe;
+          return `
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface">${n}</span>
+              <span class="px-gutter-sm py-0.5 rounded-sm font-label text-label-sm ${meta.cls}">${meta.text}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('admin-prov-select').addEventListener('change', (e) => {
+        const p = state.provinces[e.target.value];
+        if (p) {
+          document.getElementById('admin-prov-status').value = p.status;
+          document.getElementById('admin-prov-note').value = p.note;
+        }
+      });
+
+      document.getElementById('province-editor-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('admin-prov-select').value;
+        const status = document.getElementById('admin-prov-status').value;
+        const note = document.getElementById('admin-prov-note').value.trim() || 'به‌روزرسانی دستی توسط مدیر.';
+        state.provinces[name] = {
+          status,
+          note,
+          updated: '۱۴۰۵/۱۰/۰۲ - ' + new Date().toTimeString().slice(0, 5)
+        };
+        saveState(state);
+        renderProvincesEditor();
+        showToast(`وضعیت استان ${name} به‌روزرسانی شد.`);
+      });
+
+      // Telegram Sync Simulation + Supabase Config
+      document.getElementById('simulate-tg-sync-btn').addEventListener('click', () => {
+        const now = new Date();
+        state.articles.unshift({
+          id: 'tg-' + Date.now(),
+          title: 'گزارش همگام‌سازی شده از کانال تلگرام نبرد نهایی',
+          body: 'این خبر به‌صورت خودکار از کانال رسمی تلگرام (t.me/nabard_nahaee) دریافت و در پایگاه داده ثبت شده است.',
+          coverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrC8CLKfmj6JsfRFM0dnFMXmE_Fz6CgLgBhv3Abl4AcGWu2Xxtrn_f6Ft22Y4pS3ROXD4Z2h07En7vdWrIHY695VhzmeT8PZ8My5JQBQ_1OQ9X9ipevyRtP0EvLBdQphYT3srTxmERTNVqgkHg39mxcRE_EGSaySjYTqyDuBe9dTz4IqEUH05YPXf514RWbsmPuWbJg1eJC1BHEB3Ux4-3Q6B-NtHJVtcj1ufODwVMPp-L7pW0xoLQ',
+          publishedAt: now.toISOString(),
+          displayDate: '۱۴۰۵/۱۰/۰۲ - ' + now.toTimeString().slice(0, 5),
+          isBreaking: true,
+          source: 'کانال تلگرام @nabard_nahaee'
+        });
+        saveState(state);
+        renderArticlesList();
+        showToast('آخرین پست از کانال تلگرام همگام‌سازی و منتشر شد.');
+      });
+
+      document.getElementById('supabase-config-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.settings = {
+          supabaseUrl: document.getElementById('cfg-supabase-url').value.trim(),
+          supabaseAnonKey: document.getElementById('cfg-supabase-anon').value.trim(),
+          telegramWebhook: document.getElementById('cfg-telegram-webhook').value.trim()
+        };
+        saveState(state);
+        showToast('تنظیمات Supabase با موفقیت ذخیره شد.');
+      });
+
+      renderArticlesList();
+      renderProvincesEditor();
+    })();
+  </script>
+
+
+</body></html>
